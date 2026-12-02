@@ -16,14 +16,14 @@
 
 ## 1. Vue générale
 
-| Élément               | Valeur |
+| Élément               | Valeur                                                       |
 |-----------------------|--------------------------------------------------------------|
 | Nom d'hôte            | `cwr-13`                                                     |
 | Utilisateur du relevé | `cwr`                                                        |
 | Système               | Proxmox VE (déduit du groupe de volumes LVM `pve`)           |
 | Architecture          | x86_64                                                       |
 | Processeur            | AMD Ryzen 7 5825U with Radeon Graphics, 8 cœurs / 16 threads |
-| Mémoire vive          | 27 GiB visibles par le système                               |
+| Mémoire vive          | 32 GiB visibles par le système 27 GiB utilisable             |
 | Swap                  | 8 GiB (volume LVM `pve-swap`)                                |
 | Stockage              | 1 disque NVMe de 465,8 GiB (`nvme0n1`)                       |
 | Virtualisation        | AMD-V (SVM) disponible                                       |
@@ -56,7 +56,7 @@
 | L2                    | 4 MiB         | 8 instances (512 KiB par cœur) |
 | L3                    | 16 MiB        | 1 instance partagée            |
 
-### 2.3 Virtualisation et jeux d'instructions
+### 2.3 Capacités de virtualisation du processeur
 
 - **Virtualisation matérielle** : AMD-V (flag `svm`).
 - **Extensions utiles aux hyperviseurs** : `npt` (pagination imbriquée), `avic`, `vgif`, `nrip_save`, `flushbyasid`, `decodeassists`, `pausefilter`, `vmcb_clean`, `v_vmsave_vmload`, `v_spec_ctrl`.
@@ -94,7 +94,7 @@ Un seul disque NVMe, `nvme0n1`, de 465,8 GiB.
 | `pve-root` | 96 GiB    | `/`       | Système de l'hôte Proxmox                                                                                                                      |
 | `pve-data` | 337,9 GiB | non monté | Thin pool LVM (données 337,9 GiB + métadonnées 3,4 GiB), en général utilisé comme stockage `local-lvm` pour les disques de VM et de conteneurs |
 
-Espace alloué : environ 445,3 GiB sur 464,8 GiB. Les 19,5 GiB restants correspondent à de l'espace libre ou réservé (copie de secours des métadonnées du thin pool). À confirmer avec `vgs`.
+Espace alloué : Est de 445,3 GiB sur 464,8 GiB. Les 19,5 GiB restants correspondent à de l'espace libre ou réservé (copie de secours des métadonnées du thin pool). À confirmer avec `vgs`.
 
 ### 4.3 Schéma
 
@@ -111,8 +111,7 @@ flowchart TD
 
 ### 4.4 Sortie brute de `lsblk`
 
-<details>
-<summary>Afficher la sortie</summary>
+
 
 ```text
 NAME               MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
@@ -145,18 +144,17 @@ nvme0n1            259:0    0 465.8G  0 disk
 
 ## 6. Points de vigilance et suites
 
-- **Mémoire** : 27 GiB sont visibles. Si la machine dispose de 32 Go installés, la différence est probablement réservée au GPU intégré. À confirmer avec `dmidecode -t memory`.
-- **Capacité d'accueil** : 16 CPU logiques et environ 20 GiB de RAM disponibles, à répartir entre l'hôte et les VM/conteneurs. Prévoir une réserve pour Proxmox et le cache disque.
+- **Mémoire vive** (RAM) : 32 Go physiques installés, dont 27,3 Gio visibles par le système. Les 4 Gio manquants sont réservés au processeur graphique intégréÀ confirmer avec `lscpu`.
+- **Capacité d'accueil** : 16 coeur CPU logiques et 20 GiB de RAM disponibles, à répartir entre l'hôte et les VM/conteneurs. Prévoir une réserve pour Proxmox et le cache disque.
 
 ### Informations à compléter
 
-- [ ] Version de Proxmox : `pveversion -v`
-- [ ] Système de fichiers de la racine : `findmnt /`
-- [ ] Stockages configurés : `pvesm status`
-- [ ] État du groupe de volumes et des volumes logiques : `vgs`, `lvs`
+- [ ] Version de Proxmox : proxmox-ve: 9.1.0 (running kernel: 6.17.2-1-pve) `pveversion -v`
+- [ ] Système de fichiers de la racine : / /dev/mapper/pve-root ext4   rw,relatime,errors=remount-ro`findmnt /`
+- [ ] Stockages configurés : `lsblk `
+- [ ] État du groupe de volumes et des volumes logiques : `lsblk -f`
 - [ ] Configuration réseau : `ip a`
-- [ ] Modèle du disque NVMe : `nvme list`
-- [ ] Mise à jour du microcode (TSA) : BIOS ou `amd64-microcode`
+- [ ] Modèle du disque NVMe : `lsblk -d -o NAME,MODEL,SIZE,TRAN,SERIA`
 
 ## 7. Commandes d'utilisées
 
@@ -164,6 +162,8 @@ nvme0n1            259:0    0 465.8G  0 disk
 lsblk
 lscpu
 free -h
+cat /sys/class/drm/card*/device/mem_info_vram_total
+pveversion -v
 ```
 
 ## 8. Historique du document
