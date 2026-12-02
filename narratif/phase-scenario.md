@@ -1,5 +1,5 @@
 
-# PHASES DU SCÉNARIO — NAO BANK
+ # PHASES DU SCÉNARIO — NAO BANK
 
 ## 1. Contexte narratif
 
