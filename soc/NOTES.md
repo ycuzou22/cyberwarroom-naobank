@@ -1,0 +1,2 @@
+- **Arsène (SOC)** : Comparatif SIEM et règles de détection alignées Blackout → voir PR #19 (`soc/comparatif-siem-regles.md`).
+- **Décision SIEM (02/12/2026, avec Alexandre et Adrian)** : Déploiement de Wazuh manager + indexer sur la VM SIEM (VLAN 40), renommée `SIEM-WAZUH` dans `group_vars/vms.yml`.
