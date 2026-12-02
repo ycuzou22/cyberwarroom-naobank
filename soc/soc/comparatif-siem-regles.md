@@ -13,13 +13,17 @@
 
 ---
 
-## 2. Règles de détection SOC par étape de la Kill Chain
+## 2. Règles de détection SOC alignées sur le référentiel Blackout
 
-| Étape Kill Chain | Règle de détection | Description & condition de déclenchement | Criticité |
+| Étape Blackout & MITRE | Règle de détection | Description & condition de déclenchement | Criticité |
 | :--- | :--- | :--- | :--- |
-| **1. Reconnaissance** | Scan réseau / découverte d'hôtes | Détection d'un balayage ICMP/ARP ou de requêtes répétées vers plusieurs IP internes depuis une même source. | **Faible** |
-| **1. Reconnaissance** | Énumération des ports ouverts | Détection de multiples tentatives de connexion TCP/UDP sur des ports distincts (type Nmap) en moins de 60 secondes. | **Moyen** |
-| **2. Accès initial** | Tentative de phishing / pièce jointe suspecte | Réception d'un courriel avec lien externe non réputé, usurpation de domaine ou pièce jointe exécutable/macro. | **Moyen** |
-| **3. Compromission** | Compromission d'une boîte mail (Mailbox) | Création suspecte d'une règle de transfert automatique externe ou accès à la messagerie depuis une IP inhabituelle. | **Critique** |
-| **3. Compromission** | Compromission d'un compte Microsoft 365 | Connexion réussie après plusieurs échecs (brute-force), depuis un pays atypique ou changement inattendu de méthode MFA. | **Critique** |
-| **4. Impact / Exfiltration** | Accès et modification des sauvegardes | Authentification sur le serveur/stockage de sauvegarde hors plage de maintenance, suppression ou chiffrement de snapshots. | **Critique** |
+| **Reconnaissance / Accès (T1046 / T1566)** | Tentatives de connexion inhabituelles & Phishing | Détection de tentatives de connexion inhabituelles vers des ports internes sensibles (hors flux légitimes connus) ou réception d'un courriel avec lien externe suspect / pièce jointe exécutable. | **Moyen** |
+| **5 — Accès initial / Taupe (T1078)** | Connexion anormale UEBA (compte interne) | Alerte comportementale UEBA : connexion d'un collaborateur depuis une IP atypique, en dehors des horaires habituels ou accès à des ressources hors de son périmètre métier. | **Critique** |
+| **6 — Exécution (T1059)** | Processus suspect détecté par l'EDR | Lancement d'un interpréteur de commandes (PowerShell encodé, cmd, script) ou d'un binaire non signé depuis un répertoire temporaire utilisateur. | **Critique** |
+| **7 — Persistence (T1098.003)** | Consentement OAuth suspect | Consentement accordé à une application tierce non référencée par un compte utilisateur, hors processus IT validé. | **Critique** |
+| **7 — Persistence (T1114.003)** | Règle de transfert automatique de boîte mail | Création d'une règle de redirection ou de transfert automatique des messages d'une boîte mail interne vers une adresse externe. | **Critique** |
+| **8 — Évasion des défenses (T1562.002)** | Modification ou arrêt de la journalisation | Désactivation de l'agent Wazuh/EDR, arrêt du service d'audit Windows/Syslog ou purge des journaux d'événements sécurité. | **Critique** |
+| **9 — Découverte (T1087.002)** | Énumération massive de l'annuaire (AD / Entra ID) | Requêtes LDAP ou API Graph répétées visant à lister l'ensemble des utilisateurs, groupes privilégiés ou administrateurs du domaine. | **Moyen** |
+| **10 — Mouvement latéral / Collecte (T1534)** | Envoi d'e-mails internes en masse | Diffusion soudaine d'un volume anormal de courriels internes depuis un même compte utilisateur (campagne de phishing interne ou propagation). | **Moyen** |
+| **11 — Exfiltration (T1567)** | Alerte DLP / Exfiltration de données sensibles | Transfert sortant inhabituel de fichiers volumineux ou marqués confidentiels vers un service cloud externe ou une IP inconnue. | **Critique** |
+| **12 — Impact (T1486 / T1490)** | Corrélation d'Impact & Altération des sauvegardes | Modification, chiffrement massif de fichiers sur les partages critiques corrélé à une tentative d'accès ou de suppression des sauvegardes hors plage de maintenance. | **Critique** |
