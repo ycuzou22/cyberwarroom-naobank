@@ -6,12 +6,12 @@
 | 2 | Format des adresses mail : prenom.nom@naobank.fr. | Déduire les adresses mail des employés. |
 | 3 | Offre d'emploi mentionnant Microsoft 365. | Identifier les outils utilisés par la banque. |
 | 4 | Offre d'emploi mentionnant l'administration de serveurs Linux. | Identifier le système d'exploitation utilisé par certains serveurs de la banque. |
-| 5 | Publication LinkedIn présentant les activités et les services de Nao Bank. | Identifier les activités de la banque et les services susceptibles d'être ciblés. |
+| 5 | Publication LinkedIn présentant les activités. | Identifier les activités de la banque. |
 | 6 | Site officiel : naobank.fr. | Identifier les pages publiques et les services de la banque. |
 | 7 | Organigramme fictif de Nao Bank établi à partir de la liste des employés. | Identifier les responsables, les différents services et les liens hiérarchiques. |
 | 8 | Informations fictives faisant suspecter un prestataire informatique externe. | Orienter les investigations vers une possible origine externe de l'attaque. |
 | 9 | Annonce de recrutement d'un administrateur réseau. | Identifier les compétences et technologies recherchées. |
-| 10 | Présentation institutionnelle indiquant que Nao Bank possède environ 1 200 collaborateurs et son siège à Nantes. | Évaluer la taille de l'organisation et identifier son implantation géographique. |
+| 10 | Coordonnées du service client publiées sur le site officiel de Nao Bank. | Identifier les moyens de contact utilisés par les clients et les services de communication de la banque. |
 
 ## Présentation du travail OSINT
 
@@ -43,6 +43,9 @@ Cordialement,
 
 Service informatique  
 Nao Bank
+
+**Template HTML modifiable :** [Consulter le template](./template-phishing.html)
+**Template de phishing :** https://naobank-support.example/template-phishing
 
 ## Les 3 indices qui montrent que le mail est faux
 

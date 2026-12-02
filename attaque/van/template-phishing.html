@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation de connexion Microsoft 365</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #242424;
+}
+
+header {
+    background: white;
+    padding: 18px 35px;
+    border-bottom: 1px solid #ddd;
+}
+
+header strong {
+    font-size: 22px;
+    color: #2563a6;
+}
+
+.container {
+    width: 350px;
+    margin: 65px auto;
+    background: white;
+    padding: 35px;
+    box-shadow: 0 2px 12px #0002;
+}
+
+.notice {
+    background: #fff3cd;
+    padding: 12px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border: 1px solid #888;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #125487;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong>Microsoft 365 | Simulation</strong>
+</header>
+
+<div class="container">
+
+    <div class="notice">
+        EXERCICE FICTIF DE CYBERSÉCURITÉ.
+        Cette page ne communique avec aucun service Microsoft.
+    </div>
+
+    <h2>Se connecter</h2>
+
+    <p>Compte professionnel ou scolaire</p>
+
+    <form onsubmit="event.preventDefault(); alert('Simulation terminée. Aucun identifiant n’a été transmis ou enregistré.');">
+
+        <input
+            type="email"
+            placeholder="Adresse e-mail professionnelle"
+            autocomplete="off"
+            disabled
+        >
+
+        <input
+            type="password"
+            placeholder="Mot de passe"
+            autocomplete="off"
+            disabled
+        >
+
+        <button type="button" onclick="alert('Simulation pédagogique : aucun identifiant demandé.');">
+            Continuer
+        </button>
+
+    </form>
+
+    <footer>
+        Nao Bank | Exercice CyberWarRoom
+    </footer>
+
+</div>
+
+</body>
+</html>
