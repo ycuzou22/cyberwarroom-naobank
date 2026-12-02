@@ -1,4 +1,4 @@
-### Présentation de Nao Bank
+ ### Présentation de Nao Bank
 
 Nao Bank est une banque commerciale fictive française dont le siège social est situé à Nantes. Elle compte environ 1 200 collaborateurs et accompagne près de 350 000 clients particuliers et professionnels à travers ses agences physiques et ses services bancaires numériques. Elle propose différentes prestations financières, notamment la gestion des comptes bancaires, les opérations de paiement, les solutions de financement et les services d'épargne. Son système d'information constitue un élément stratégique de son fonctionnement : il centralise les données des clients, les opérations financières, les communications internes ainsi que les infrastructures informatiques nécessaires à ses activités. En raison de la quantité importante de données sensibles qu'elle traite quotidiennement, Nao Bank représente une cible particulièrement intéressante pour des acteurs malveillants cherchant à perturber ses activités ou à compromettre ses informations.
 
