@@ -2,16 +2,16 @@
 
 | N° | Information publique fictive | Utilité pour les attaquants |
 |---:|---|---|
-| 1 | Nom du directeur informatique : Jean-Marc Delacroix, sur LinkedIn. | Identifier une personne importante à cibler. |
+| 1 | Nom du DSI : Nicolas Favre, sur LinkedIn. | Identifier le responsable informatique et une personne importante à cibler. |
 | 2 | Format des adresses mail : prenom.nom@naobank.fr. | Déduire les adresses mail des employés. |
 | 3 | Offre d'emploi mentionnant Microsoft 365. | Identifier les outils utilisés par la banque. |
-| 4 | Offre d'emploi mentionnant Linux Server 2022. | Identifier le système utilisé sur certains serveurs. |
-| 5 | Publication LinkedIn annonçant l'arrivée d'un nouveau responsable informatique. | Identifier les changements dans l'organisation. |
+| 4 | Offre d'emploi mentionnant l'administration de serveurs Linux. | Identifier le système d'exploitation utilisé par certains serveurs de la banque. |
+| 5 | Publication LinkedIn présentant les activités et les services de Nao Bank. | Identifier les activités de la banque et les services susceptibles d'être ciblés. |
 | 6 | Site officiel : naobank.fr. | Identifier les pages publiques et les services de la banque. |
-| 7 | Document PDF public contenant des noms de services internes. | Comprendre l'organisation de la banque. |
-| 8 | Publication annonçant un partenariat avec un prestataire informatique fictif. | Identifier un fournisseur lié au système informatique. |
+| 7 | Organigramme fictif de Nao Bank établi à partir de la liste des employés. | Identifier les responsables, les différents services et les liens hiérarchiques. |
+| 8 | Informations fictives faisant suspecter un prestataire informatique externe. | Orienter les investigations vers une possible origine externe de l'attaque. |
 | 9 | Annonce de recrutement d'un administrateur réseau. | Identifier les compétences et technologies recherchées. |
-| 10 | Publication annonçant une maintenance informatique le dimanche soir. | Identifier une période d'activité réduite. |
+| 10 | Présentation institutionnelle indiquant que Nao Bank possède environ 1 200 collaborateurs et son siège à Nantes. | Évaluer la taille de l'organisation et identifier son implantation géographique. |
 
 ## Présentation du travail OSINT
 
@@ -27,7 +27,7 @@ Une notification urgente concernant le compte Microsoft 365 d'un employé.
 
 ## Mail fictif
 
-**EXPÉDITEUR :** support-it@na0bank-security.fr
+**EXPÉDITEUR :** support-it@nаobаnk.fr
 
 **OBJET :** URGENT - Expiration de votre compte Microsoft 365
 
@@ -47,7 +47,7 @@ Nao Bank
 ## Les 3 indices qui montrent que le mail est faux
 
 | N° | Indice | Explication |
-|---:|---|---|
-| 1 | Adresse bizarre | na0bank-security.fr utilise un zéro à la place de la lettre O. |
-| 2 | Urgence | Le message insiste sur une intervention immédiate. |
-| 3 | Expéditeur suspect | Le domaine ne correspond pas au domaine officiel fictif de Nao Bank. |
+|---|---|---|
+| 1 | Caractère inhabituel | Le « a » dans l'adresse de l'expéditeur utilise un caractère cyrillique à la place du « a » latin. |
+| 2 | Urgence artificielle | Le message insiste sur une intervention immédiate pour pousser l'employé à agir rapidement. |
+| 3 | Procédure suspecte | Le message réclame une vérification du compte sans préciser clairement la procédure officielle à suivre. |
