@@ -1,0 +1,88 @@
+# ============================================
+#  CyberWarRoom — Nao Bank
+# ============================================
+
+# ---------- 🔐 Secrets (priorité absolue) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+*.kdbx
+secrets/
+credentials*
+*password*
+*token*
+
+# ---------- 🖥️ Infra : VM et images disque ----------
+*.iso
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+*.img
+*.vhd
+*.vhdx
+
+# ---------- ⚙️ Ansible ----------
+*.retry
+vault_pass*
+.vault_pass*
+
+# ---------- 🏗️ Terraform ----------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+crash.log
+
+# ---------- 🐳 Docker ----------
+docker-compose.override.yml
+volumes/
+
+# ---------- 👻 Ghost agents (Python / PowerShell) ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# ---------- 🛡️ SOC : logs et exports ----------
+*.log
+logs/
+*.pcap
+*.pcapng
+exports/
+
+# ---------- 🎬 Vidéo et son (fichiers trop lourds) ----------
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.aup3
+*.drp
+*.prproj
+render/
+
+# ---------- 💻 Systèmes et éditeurs ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- 📄 Fichiers temporaires Office ----------
+~$*
+*.tmporchestration/rapports/eval-ydays-*
