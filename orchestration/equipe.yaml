@@ -1,0 +1,82 @@
+# Équipe du projet — source unique pour générer les agents.
+# Après modification : python3 scripts/generer_agents.py
+#
+# github  : identifiant GitHub (sert à filtrer commits / PR)
+# emails  : adresses git utilisées dans les commits (git log --author)
+# role    : périmètre de la personne (front, back, infra, sécu, doc…)
+# evaluer : true = suivi + évaluation YDays ; false = suivi seulement (lead)
+
+projet: Cyber War Room
+evaluateur: Yamao Cuzou
+convention_commit: '[TAG] description — tags : [ADD] [DEL] [FIX] [MERGE]…'
+
+membres:
+  - nom: Victor Serazin
+    slug: victor-serazin
+    github: Victor Serazin
+    emails: [victor.serazin@gmail.com]
+    role: Red Team
+    evaluer: true
+
+  - nom: Adrian Jawosky
+    slug: adrian-jawosky
+    github: Adrianne98
+    emails: [jaworski.adrian44@gmail.com]
+    role: Infra
+    evaluer: true
+
+  - nom: Noé Ondo Ella
+    slug: noe-ondo-ella
+    github: ofilsnoe
+    emails: [filsnoe.ondoella@ynov.com]
+    role: Blue Team
+    evaluer: true
+
+  - nom: Arsène Hodonou
+    slug: arsene-hodonou
+    github: arsene-hodonou
+    emails: [hodonouarsene4@gmail.com]
+    role: Blue Team
+    evaluer: true
+
+  - nom: Kilian Boudeaud
+    slug: kilian-boudeaud
+    github: bkilian
+    emails: [kilian.boudeaud@ynov.com]
+    role: Blue Team
+    evaluer: true
+
+  - nom: Van Valockou
+    slug: van-valockou
+    github: bvanamor
+    emails: [vanchristamorjunior.balouckou@ynov.com]
+    role: Red Team
+    evaluer: true
+
+  - nom: Tony Kanku
+    slug: tony-kanku
+    github: kanku
+    emails: [kankutony14@gmail.com]
+    role: Infra
+    evaluer: true
+
+  - nom: Séverin Bankole
+    slug: severin-bankole
+    github: severin
+    emails: [tayeedoundjobi@gmail.com]
+    role: Blue team
+    evaluer: Blue team
+
+  - nom: Alexandre Olivier
+    slug: alexandre-olivier
+    github: Briiiochee
+    emails: [olivier.alexandre44@gmail.com]
+    role: Infra
+    evaluer: true
+
+  - nom: Yamao Cuzou
+    slug: yamao-cuzou
+    github: ycuzou22
+    emails: [yamao.cuzou@epitech.eu]
+    role: Lead projet / évaluateur YDays
+    evaluer: false
