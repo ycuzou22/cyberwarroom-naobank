@@ -42,7 +42,7 @@ Une communication fictive entre un membre du SOC et un membre des Naoristes est 
 ### 6. Révélation de la taupe
 **Phase :** 3 — Révélation.
 
-Les joueurs recoupent les connexions inhabituelles, les alertes non remontées et la communication suspecte. Les éléments permettent de mettre en évidence l'implication de Noé.
+Les joueurs recoupent les connexions inhabituelles, les alertes non remontées et la communication suspecte. Les éléments permettent de mettre en évidence l'implication de la taupe.
 
 **Effet attendu :** conclure l'enquête du mode traître en permettant aux joueurs de justifier leur accusation à partir de preuves concordantes.
 

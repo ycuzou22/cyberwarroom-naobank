@@ -1,9 +1,9 @@
 # Tâche 2 – Description détaillée des personnages
 
-## 1. La taupe : Noé
+## 1. La taupe (rôle secret, joueur désigné à chaque partie)
 
 ### Identité
-Noé est un analyste SOC stagiaire au sein de Nao Bank. Il travaille au sein de l'équipe chargée de surveiller les événements de sécurité et de détecter les activités suspectes.
+La taupe est un analyste SOC stagiaire de Nao Bank. Ce rôle est confié en secret à un joueur du SOC à chaque partie : la fiche ne porte aucun nom réel. Il travaille au sein de l'équipe chargée de surveiller les événements de sécurité et de détecter les activités suspectes.
 
 Cependant, il entretient secrètement des relations avec les Naoristes et leur transmet certaines informations internes de la banque.
 
@@ -24,7 +24,13 @@ Cependant, il entretient secrètement des relations avec les Naoristes et leur t
 - **Phase 2 :** minimiser certaines alertes et semer le doute sur les événements détectés.
 - **Phase 3 :** tenter de dissimuler les éléments qui permettent de révéler son implication.
 
-*Ces interventions sont réservées au mode traître.*
+Répliques prêtes à l'emploi pour le joueur désigné :
+
+- **Phase 1** : « Ces connexions pourraient provenir de notre prestataire informatique. » · « Je pense qu'il est trop tôt pour accuser quelqu'un en interne. » · « Concentrons-nous plutôt sur les activités provenant de l'extérieur. »
+- **Phase 2** : « Cette alerte ressemble à une erreur de configuration. » · « Nous risquons de perdre du temps en analysant cette piste. » · « Je ne pense pas que le compte soit réellement compromis. »
+- **Phase 3** : « Vous faites fausse route, ces éléments ne prouvent rien. » · « Quelqu'un cherche simplement à me faire porter la responsabilité. » · « Vous devriez vérifier vos sources avant de m'accuser. »
+
+*Ces interventions sont jouées par le joueur SOC désigné traître, pendant la même partie que les défenseurs (Formation uniquement ; pas de taupe en JPO).*
 
 ---
 
@@ -33,7 +39,7 @@ Cependant, il entretient secrètement des relations avec les Naoristes et leur t
 ### Identité
 Les Naoristes sont un collectif fictif d'hacktivistes opposé à Nao Bank. Ils organisent une opération visant à compromettre le système d'information de la banque et à perturber ses services.
 
-Ils disposent notamment d'une source interne : la taupe Noé.
+Ils disposent notamment d'une source interne : la taupe.
 
 ### Personnalité et comportement
 - Provocateurs : ils cherchent à déstabiliser les équipes de sécurité.
@@ -106,7 +112,7 @@ Les réponses sont fixes : le chatbot ne doit pas improviser ni proposer de nouv
 
 | Élément | Mode normal | Mode traître |
 |---|---|---|
-| Taupe Noé | Absente en tant que traître actif | Présente et secrètement impliquée |
+| Taupe | Absente en tant que traître actif | Présente et secrètement impliquée |
 | Naoristes | Adversaires externes | Adversaires aidés par la taupe |
 | Chatbot | Répond selon les règles prédéfinies | Répond selon les mêmes règles prédéfinies |
 | Objectif des joueurs | Défendre Nao Bank | Défendre Nao Bank et identifier la taupe |

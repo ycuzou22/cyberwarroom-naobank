@@ -7,7 +7,7 @@ Nao Bank est une banque commerciale fictive française située à Nantes. Elle c
 
 Le collectif hacktiviste Naoriste prépare une opération informatique visant à compromettre le système d'information de la banque, perturber ses services numériques, prendre le contrôle de certains comptes et tenter de détruire ses sauvegardes.
 
-Pour mener cette opération, les Naoristes s'appuient notamment sur une complicité interne : Ondo Ella fils Noé, stagiaire analyste au SOC de Nao Bank, qui transmet secrètement des informations au collectif.
+Pour mener cette opération, les Naoristes s'appuient notamment sur une complicité interne : un stagiaire analyste du SOC de Nao Bank, qui transmet secrètement des informations au collectif.
 
 Les joueurs doivent enquêter sur l'attaque, identifier les activités suspectes et protéger les ressources de la banque.
 
@@ -120,7 +120,7 @@ Les joueurs évaluent les conséquences de l'attaque, vérifient l'état des sau
 
 **Mode traître — Défi 3 : Démasquer la taupe.**
 
-Les joueurs recoupent les connexions inhabituelles, les alertes non remontées et la communication fictive avec les Naoristes afin d'identifier Ondo Ella fils Noé comme informateur interne.
+Les joueurs recoupent les connexions inhabituelles, les alertes non remontées et la communication fictive avec les Naoristes afin d'identifier le stagiaire analyste comme informateur interne.
 
 ### Intervention narrative
 
