@@ -1,6 +1,6 @@
-# Hôte Serveur Proxmox CYBER WAR ROOM `cwr-13`
+# Hôte serveur Proxmox de la Cyber War Room
 
-> Inventaire matériel et stockage de l'hôte `cwr-13`.
+> Inventaire matériel et stockage de l'hôte Proxmox du campus (`HYPERVISEUR-CAMPUS`).
 > Relevé du 2026-12-02 (commandes `lsblk`, `lscpu` et `free -h`).
 
 ## Sommaire
@@ -18,8 +18,8 @@
 
 | Élément               | Valeur                                                       |
 |-----------------------|--------------------------------------------------------------|
-| Nom d'hôte            | `cwr-13`                                                     |
-| Utilisateur du relevé | `cwr`                                                        |
+| Nom d'hôte            | `HYPERVISEUR-CAMPUS` (nom générique)                         |
+| Utilisateur du relevé | `<utilisateur>` (anonymisé)                                  |
 | Système               | Proxmox VE (déduit du groupe de volumes LVM `pve`)           |
 | Architecture          | x86_64                                                       |
 | Processeur            | AMD Ryzen 7 5825U with Radeon Graphics, 8 cœurs / 16 threads |
@@ -154,7 +154,7 @@ nvme0n1            259:0    0 465.8G  0 disk
 - [ ] Stockages configurés : `lsblk `
 - [ ] État du groupe de volumes et des volumes logiques : `lsblk -f`
 - [ ] Configuration réseau : `ip a`
-- [ ] Modèle du disque NVMe : `lsblk -d -o NAME,MODEL,SIZE,TRAN,SERIA`
+- [ ] Modèle du disque NVMe : `lsblk -d -o NAME,MODEL,SIZE,TRAN` (sans la colonne SERIAL : un numéro de série ne doit pas être publié)
 
 ## 7. Commandes d'utilisées
 
