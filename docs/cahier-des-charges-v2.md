@@ -32,7 +32,7 @@ Le serveur du campus est un mini-PC sous **Proxmox VE** : 8 cœurs / 16 threads,
 | --- | --- | --- | --- | --- | --- |
 | FW-PFSENSE | Pare-feu et routage entre VLAN | VM | 2 | 1 | 10 |
 | SIEM-ELASTIC (déjà en place) | SIEM des deux équipes SOC (Kibana, Elastic Security) | VM | 4 | 8 (à relever) | 60 |
-| PC-EMP-01, PC-EMP-02 | Postes employés Windows (clones liés d'un modèle) | 2 VM | 2 × 2 | 2 × 4 | ≈ 70 à deux |
+| PC-EMP-01, PC-EMP-02 | Postes employés Windows (clones liés d'un modèle) | 2 VM | 2 × 2 | 2 × 4 | 2 × 40 |
 | SRV-MAIL | Messagerie + webmail Nao Bank | LXC | 1 | 1,5 | 15 |
 | SRV-FICHIERS | Partages de fichiers | LXC | 1 | 1 | 20 |
 | SRV-SAUVEGARDE | Sauvegardes (restauration en 10 min) | LXC | 1 | 1 | 40 |
@@ -40,9 +40,9 @@ Le serveur du campus est un mini-PC sous **Proxmox VE** : 8 cœurs / 16 threads,
 | INTERNET-SIM | « Internet » du labo : page de capture du phishing, serveur de l'attaquant | LXC | 1 | 0,5 | 10 |
 | GHOSTS | Pilotage des ghost agents | LXC | 2 | 2 | 20 |
 | CWR-BUS | Bus MQTT + moteur de l'horloge | LXC | 1 | 0,5 | 5 |
-| **Total** | | | **18** | **24** (+ 3 pour Proxmox = 27) | **≈ 260** (≈ 78 restent pour les snapshots) |
+| **Total** | | | **18** | **24** (+ 3 pour Proxmox = 27) | **270** (≈ 68 restent pour les snapshots) |
 
-Aucune marge : pas de 3e poste Windows, pas d'OpenBAS ni de Caldera, pas de VM Kali sur le serveur. Les 9 VM actuelles de `vms.yml` demandent 31 Go : le fichier doit être réécrit selon ce budget.
+Aucune marge : pas de 3e poste Windows, pas d'OpenBAS ni de Caldera, pas de VM Kali sur le serveur. Les 9 VM de l'ancien `vms.yml` demandaient 31 Go ; le fichier est réécrit selon ce budget dans la PR #141 (7 VM, 20,5 Go). Les 4 conteneurs DMZ-WEB, INTERNET-SIM, GHOSTS et CWR-BUS restent à ajouter.
 
 ### 2.2 Débit réseau (ordres de grandeur, à mesurer avec `ethtool` et `iperf3`)
 
