@@ -14,9 +14,9 @@
 | SIEM-ELASTIC | SIEM des deux équipes SOC (Kibana, Elastic Security) — déjà installé | VM | 40 SOC | Ubuntu 22.04 | 4 | 8 (à relever) | 60 | oui |
 | DMZ-WEB | Site public de Nao Bank + faux profils (OSINT, scan externe) | LXC | DMZ (à créer) | Debian | 1 | 0,5 | 10 | oui |
 | INTERNET-SIM | « Internet » du labo : page de capture du phishing | LXC | à créer | Debian | 1 | 0,5 | 10 | oui |
-| GHOSTS | Pilotage des ghost agents | LXC | 20 SRV | Debian | 1 | 2 | 20 | non |
+| GHOSTS | Pilotage des ghost agents | LXC | 20 SRV | Debian | 2 | 2 | 20 | non |
 | CWR-BUS | Bus MQTT + moteur de l'horloge | LXC | régie | Debian | 1 | 0,5 | 5 | non |
-| **Total** | | | | | **17** | **24** | **270** | |
+| **Total** | | | | | **18** | **24** | **270** | |
 
 Hors serveur : les PC des joueurs Red (Kali en clé USB ou VM locale, VLAN 99) et les PC des analystes SOC (navigateur pour Kibana, client RDP).
 
