@@ -7,104 +7,40 @@ Identification des traces laissées par les différentes étapes de l'attaque co
 
 ## 1. Tableau de détection SOC
 
-| # | Tactique / Technique (ID) | Action Red | Trace à détecter côté SOC | Source de détection | Détectable ? |
-|---:|---|---|---|---|---|
-| 1 | Reconnaissance — Gather Org Info / Identities (T1591, T1589) | Collecte d'informations publiques : employés, adresses e-mail et modèles Microsoft 365 exposés. | Pas de trace directe dans le SI si la collecte est réalisée depuis l'extérieur. Le SOC peut surveiller les mentions de la marque, les informations exposées et les alertes de veille CTI. | Veille CTI, alertes sur les mentions de la marque. Éventuellement IDS et journaux réseau si la reconnaissance provient d'une machine surveillée. | Non, pas directement dans le SI. Veille CTI uniquement. |
-| 2 | Reconnaissance — Active Scanning (T1595) | Scan Nmap et NSLookup pour établir une cartographie du réseau et identifier les ports ouverts. | Multiplication des tentatives de connexion vers plusieurs adresses IP et plusieurs ports dans un intervalle de temps court. Requêtes DNS inhabituelles et reconnaissance répétée des services. | Journaux pare-feu, IDS/IPS, Wazuh/SIEM. | Oui, si les journaux réseau sont collectés. |
-| 3 | Resource Development — Establish/Compromise Accounts (T1585, T1586) | Création ou compromission de comptes et préparation du kit de phishing imitant le portail Microsoft 365. | Aucune trace directe dans le SI de Naobank lorsque cette préparation est réalisée sur l'infrastructure de l'attaquant. | Hors périmètre de détection interne. Veille externe éventuellement. | Non, activité réalisée sur l'infrastructure de l'attaquant. |
-| 4 | Initial Access — Phishing (T1566.001 / T1566.002) | Envoi d'un e-mail de phishing pour capturer les identifiants Microsoft 365. | Réception d'e-mails suspects, présence de liens ou pièces jointes inhabituels, signalement par un utilisateur et clic sur une URL suspecte. | Audit M365, messagerie, passerelle anti-phishing, Wazuh/SIEM. | Oui, avec les journaux de messagerie et les événements de sécurité. |
-| 5 | Initial Access — Valid Accounts (T1078) | La taupe utilise un compte interne fourni pour se connecter de manière anormale. | Connexion réussie depuis une géolocalisation inhabituelle, un appareil inconnu ou à un horaire inhabituel. Comparaison avec les habitudes du compte utilisateur. | UEBA, journaux d'authentification, audit M365 et Wazuh/SIEM. | Oui, grâce à l'UEBA ou à des règles de corrélation équivalentes. |
-| 6 | Execution — Malicious File / Command (T1204, T1059) | Exécution d'une macro ou d'un script sur un poste compromis. | Lancement d'un processus suspect, exécution inhabituelle de PowerShell ou d'un interpréteur de commandes, processus enfant anormal ou exécution d'un script après ouverture d'un fichier suspect. | EDR, journaux système, télémétrie des processus et Wazuh/SIEM. | Oui, si les événements EDR ou les journaux de processus sont disponibles. |
-| 7 | Persistence — Office Rules / OAuth App (T1137, T1098.003) | Création d'une règle de transfert de boîte mail ou ajout d'une application OAuth malveillante. | Création d'une règle de transfert vers une adresse externe, consentement OAuth inhabituel ou autorisation accordée à une application non approuvée. | Audit Microsoft 365, audit Entra ID et Wazuh/SIEM. | Oui, avec les journaux d'audit M365. |
-| 8 | Defense Evasion — Impair/Disable Logging (T1562.008) | Tentative de coupure ou de désactivation de l'audit cloud. | Modification de la configuration de journalisation, désactivation d'un audit, arrêt d'un agent de collecte ou interruption anormale de la remontée des événements. | Wazuh/SIEM, audit M365, journaux système et surveillance des agents. | Oui, si les modifications de configuration et l'état des collecteurs sont surveillés. |
-| 9 | Discovery — Account / Cloud Discovery (T1087, T1526) | Énumération des comptes administrateurs et des ressources de l'annuaire. | Pic de requêtes vers l'annuaire, recherches répétées de comptes, groupes, utilisateurs et ressources cloud. | Wazuh/SIEM, journaux d'annuaire, audit M365/Entra ID. | Oui, avec des règles de seuil et de corrélation. |
-| 10 | Lateral Movement — Internal Spearphishing (T1534) | Envoi de mails internes de phishing depuis le compte compromis. | Volume anormal de mails internes, multiplication des destinataires, envoi inhabituel depuis un compte utilisateur compromis. | SIEM/Wazuh, journaux de messagerie et audit M365. | Oui, avec surveillance du volume et du comportement d'envoi. |
-| 11 | Collection / Exfiltration — Email Collection (T1114), Exfil over Web (T1567) | Aspiration des boîtes mail sensibles et exfiltration des données vers un service externe. | Consultation massive de boîtes mail, accès inhabituel aux courriels sensibles, augmentation du volume de données sortantes et transfert vers une destination externe inhabituelle. | DLP, audit M365, proxy, pare-feu, journaux réseau et Wazuh/SIEM. | Oui, sous réserve de disposer des journaux DLP et réseau nécessaires. |
-| 12 | Impact — Encrypt (T1486), Destroy (T1485), Network DoS (T1498), Account Removal (T1531) | Déclenchement du rançongiciel, du déni de service et de la suppression de comptes. | Modifications ou suppressions massives de fichiers, opérations de chiffrement, augmentation anormale du trafic réseau, indisponibilité des services et suppression ou désactivation de comptes. Corrélation des alertes pour déclencher le plan de reprise. | Wazuh/SIEM, EDR, FIM, IDS/IPS, pare-feu, supervision applicative et sauvegardes. | Oui, par corrélation de plusieurs événements de sécurité. |
+> Aligné sur les 12 étapes du cahier des charges v2 (Formation 4 h). SIEM : **Elastic** (Kibana, Elastic Security). Pas de Microsoft 365 dans le labo isolé : la messagerie est le webmail de Nao Bank (logs du serveur mail). **Formation uniquement** : en JPO, il n'y a pas de SIEM en direct, seulement un écran « alerte » rejoué.
 
-## 2. Explication des étapes de la Kill Chain
+| # | Étape (ATT&CK) | Action Red | Trace à détecter côté SOC | Source | Détectable ? | Fenêtre (acte) |
+|---|---|---|---|---|---|---|
+| 1 | OSINT (T1591, T1589) | Collecte d'informations publiques : site, faux profils d'employés, fuite publiée | Pas de trace directe dans le SI ; seulement la consultation du site public | Logs du site public (DMZ), veille CTI | Partiellement | Acte 1 (0:20–0:40) |
+| 2a | Scan externe (T1595) | Nmap et NSLookup sur la DMZ | Nombreuses tentatives vers plusieurs ports en peu de temps | Logs pfSense → Elastic | Oui | Acte 1 (0:40–0:45) |
+| 3 | Phishing (T1566) | Mail piégé imitant le portail webmail de Nao Bank | Mail suspect reçu, lien externe, clic de l'utilisateur (ghost agent), signalement | Logs du serveur mail, Elastic Agent du poste | Oui | Acte 1 (0:45–0:50) |
+| 4 | Accès initial et exécution (T1078, T1204, T1059) | Connexion avec les identifiants volés (ou compte fourni par le traître B), script sur le poste | Connexion à un horaire ou depuis une adresse inhabituels ; processus suspect (PowerShell, script) | Logs d'authentification, Elastic Agent (processus) | Oui (règles de corrélation à la place d'un UEBA) | Acte 2 (0:50–1:05) |
+| 2b | Scan interne (T1046, T1087) | Depuis le poste compromis : ports internes, annuaire, comptes admin | Connexions vers de nombreuses machines internes ; pic de requêtes vers l'annuaire | Logs pfSense entre VLAN, logs de l'annuaire | Oui | Acte 2 (1:05–1:20) |
+| 5 | Mauvaise config et élévation (T1068) | Exploitation du port mal configuré prévu par l'Infra | Connexion au service exposé, élévation de privilèges (sudo, ajout aux administrateurs) | Logs système → Elastic | Oui | Acte 2 (1:20–1:40) |
+| 6 | Persistance (T1137) | Règle de transfert automatique dans le webmail | Création d'une règle de transfert vers une adresse externe | Logs du serveur mail | Oui | Acte 3 (1:50–2:05) |
+| 7 | Évasion (T1562) | Tentative de couper la journalisation | Arrêt de l'Elastic Agent, trou dans la remontée des logs, modification de l'audit | État des agents dans Kibana (Fleet), logs système | Oui | Acte 3 (2:05–2:15) |
+| 8 | Latéralisation (T1534, T1021) | Mail interne piégé, accès au serveur de fichiers | Volume anormal de mails internes depuis un compte ; connexion SMB/RDP inhabituelle | Logs du serveur mail, logs pfSense et Samba | Oui | Acte 3 (2:15–2:35) |
+| 9 | Collecte et exfiltration (T1114, T1567) | Copie de 200 Mo de mails et documents vers l'Internet simulé | Accès massif aux boîtes et partages ; volume sortant anormal | Logs pfSense (volume), logs Samba et mail | Oui | Acte 3 (2:35–2:50) |
+| 10 | Atteinte aux sauvegardes (T1490) | Suppression ou chiffrement des sauvegardes | Accès anormal au serveur de sauvegarde, suppression de fichiers de sauvegarde | Logs du serveur de sauvegarde, FIM (intégrité des fichiers) | Oui | Acte 4 (2:50–3:05) |
+| 11 | Impact (T1486, T1485, T1498, T1531) | Rançongiciel sur le partage de fichiers, verrouillage des comptes ; wiper et DDoS simulés | Modifications massives de fichiers, comptes désactivés, alertes en rafale | FIM, logs d'authentification, corrélation dans Elastic Security | Oui (par corrélation) | Acte 4 (3:05–3:15) |
+| 12 | Reprise (RTO 10 min) | — | Retour à la normale après restauration | Kibana, supervision des services | — (vérification) | Acte 4 (3:15–3:25) |
 
-### Étape 1 — Reconnaissance
+## 2. Points d'attention par étape
 
-La collecte d'informations publiques ne génère pas nécessairement de journaux dans le SI de Naobank. Le SOC peut néanmoins utiliser la veille CTI pour surveiller les mentions de la marque et les informations exposées.
-
-### Étape 2 — Reconnaissance : Active Scanning (T1595)
-
-Les attaquants utilisent Nmap et NSLookup pour scanner le réseau, identifier les machines accessibles, les ports ouverts et les services disponibles.
-
-Le SOC doit surveiller les connexions inhabituelles vers plusieurs adresses IP et ports dans un court intervalle de temps.
-
-### Étape 3 — Resource Development
-
-Cette étape concerne la préparation des ressources de l'attaquant, notamment la création ou la compromission de comptes et la préparation du kit de phishing.
-
-Elle se déroule sur l'infrastructure de l'attaquant et reste donc hors du périmètre de détection directe du SOC de Naobank.
-
-### Étape 4 — Initial Access : Phishing (T1566.001 / T1566.002)
-
-Les attaquants envoient des e-mails de phishing pour inciter les utilisateurs à cliquer sur un lien ou à ouvrir une pièce jointe malveillante.
-
-Le SOC doit surveiller les e-mails suspects, les clics sur les liens et les éventuels signalements des utilisateurs.
-
-### Étape 5 — Valid Accounts : défi T1 (T1078)
-
-La taupe dispose d'un compte interne valide. Le SOC doit repérer les connexions inhabituelles en analysant :
-
-- L'heure de connexion.
-- La géolocalisation et l'adresse IP.
-- L'appareil utilisé.
-- Les habitudes du compte.
-
-La détection repose sur l'UEBA. Comme Wazuh ne dispose pas d'un moteur UEBA natif complet, elle pourra être simulée par des règles de corrélation.
-
-### Étape 6 — Execution : Malicious File / Command (T1204, T1059)
-
-Les attaquants exécutent une macro ou un script sur un poste compromis afin de lancer des commandes malveillantes.
-
-Le SOC doit surveiller l'exécution de processus suspects, notamment PowerShell, les scripts et les macros inhabituelles, à partir des alertes EDR.
-
-### Étape 7 — Persistence : Office Rules / OAuth App (T1137, T1098.003)
-
-Les attaquants cherchent à maintenir leur accès en créant une règle de transfert de boîte mail ou en autorisant une application OAuth malveillante.
-
-Le SOC doit surveiller ces deux activités à partir des journaux d'audit Microsoft 365 et Entra ID.
-
-### Étape 8 — Defense Evasion : Impair/Disable Logging (T1562.008)
-
-Les attaquants tentent de désactiver ou de modifier la journalisation afin de réduire leur visibilité dans le SIEM.
-
-Le SOC doit surveiller les modifications de configuration, la désactivation des audits et les interruptions de collecte des journaux.
-
-### Étape 9 — Discovery : Account / Cloud Discovery (T1087, T1526)
-
-Les attaquants recherchent les comptes administrateurs, les utilisateurs et les ressources disponibles dans l'environnement cloud.
-
-Le SOC doit surveiller les pics de requêtes vers l'annuaire et les tentatives inhabituelles d'énumération des comptes.
-
-### Étape 10 — Lateral Movement : Internal Spearphishing (T1534)
-
-Les attaquants utilisent un compte compromis pour envoyer des e-mails de phishing à d'autres collaborateurs.
-
-Le SOC doit surveiller les volumes anormaux de mails internes et les comportements inhabituels des comptes expéditeurs.
-
-### Étape 11 — Collection / Exfiltration (T1114, T1567)
-
-Les attaquants cherchent à collecter les informations contenues dans les boîtes mail sensibles, puis à les transférer vers un service externe.
-
-Le SOC doit surveiller les accès massifs aux courriels et les volumes inhabituels de données sortantes, notamment grâce à la DLP.
-
-### Étape 12 — Impact (T1486, T1485, T1498, T1531)
-
-Les attaquants déclenchent les impacts finaux : chiffrement ou destruction de fichiers, déni de service et suppression de comptes.
-
-Le SOC doit corréler les alertes pour identifier l'incident, limiter sa propagation et déclencher le plan de reprise avec l'équipe responsable des sauvegardes.
+- **Étape 1** : la recherche OSINT elle-même n'est pas visible dans le SI. Seule la consultation du site public de la DMZ laisse des traces.
+- **Étape 2a** : le traître A peut classer l'alerte en faux positif ; prévoir une double lecture.
+- **Étape 3** : la cible est le webmail de Nao Bank. Le clic est simulé par un ghost agent.
+- **Étape 4** : Elastic n'a pas d'UEBA natif complet ; la connexion anormale est détectée par des règles de corrélation (horaire, adresse, appareil). C'est aussi l'étape où le traître B peut fournir un compte valide (défi T1).
+- **Étape 7** : surveiller l'état des agents dans Fleet : un agent qui ne remonte plus est un signal en soi.
+- **Étape 9** : le jeu de données exfiltré est plafonné à 200 Mo ; le volume sortant reste détectable dans les logs du pare-feu.
+- **Étape 11** : le DDoS et le wiper sont simulés (logs injectés). Seul le rançongiciel est réel, sur le partage de test.
 
 ## 3. Détection des impacts finaux
 
 | Impact final | Trace que le SOC doit détecter | Où consulter les traces ? |
 |---|---|---|
-| Saturation du dashboard SIEM | Accumulation des alertes, augmentation du nombre d'événements et ralentissement de l'affichage. | Dashboard Wazuh et journaux du serveur SIEM. |
-| DoS (déni de service) | Augmentation anormale du trafic réseau, multiplication des requêtes et indisponibilité des services. | Pare-feu, logs réseau et supervision des services. |
+| Saturation du dashboard SIEM | Accumulation des alertes, augmentation du nombre d'événements et ralentissement de l'affichage. | Kibana et journaux du serveur SIEM. |
+| DoS (déni de service, simulé) | Logs injectés : augmentation du trafic et indisponibilité du site public. | Pare-feu, logs réseau et supervision des services. |
 | Ransomware / chiffrement | Modifications massives de fichiers, événements de chiffrement simulé et indisponibilité de fichiers. | Journaux système, FIM et alertes SIEM. |
 
 ## 4. Étapes difficiles ou impossibles à détecter directement
@@ -115,9 +51,9 @@ Le SOC doit corréler les alertes pour identifier l'incident, limiter sa propaga
 
 # Tâche 2 : Définir la mauvaise configuration du SIEM
 
-**Mauvaise configuration retenue :** une règle de détection des connexions suspectes à Microsoft 365 est désactivée.
+**Mauvaise configuration retenue :** une règle de détection des connexions suspectes est désactivée dans Elastic Security.
 
-- **Situation initiale :** le SIEM reçoit les journaux de connexion Microsoft 365, mais la règle permettant de détecter les connexions depuis des pays inhabituels est désactivée.
+- **Situation initiale :** le SIEM reçoit les journaux de connexion (webmail et postes), mais la règle permettant de détecter les connexions depuis une adresse ou à un horaire inhabituels est désactivée.
 - **Comment les joueurs peuvent le découvrir :** ils constatent que plusieurs connexions suspectes apparaissent dans les journaux, mais aucune alerte n'est générée dans le SIEM.
 - **Comment corriger le problème :** vérifier la configuration de la règle, la réactiver et effectuer un test avec des événements fictifs pour confirmer que l'alerte fonctionne.
 
@@ -125,13 +61,13 @@ Le SOC doit corréler les alertes pour identifier l'incident, limiter sa propaga
 
 ## Rattachement au référentiel Blackout
 
-La mauvaise configuration retenue concerne la désactivation de la règle Microsoft 365 permettant de détecter une connexion depuis un pays inhabituel. Cette règle est directement associée à :
+La mauvaise configuration retenue concerne la désactivation de la règle permettant de détecter une connexion inhabituelle. Cette règle est directement associée à :
 
-- **Étape 5 :** Valid Accounts (T1078).
+- **Étape 4 :** accès initial avec un compte valide (T1078).
 - **Défi T1 :** la taupe utilise un compte interne valide.
 - **Conséquence :** une connexion suspecte peut être enregistrée dans les journaux sans générer l'alerte attendue dans le SIEM.
 
-Le laboratoire étant isolé, les journaux Microsoft 365 seront simulés puis injectés dans Wazuh.
+Le laboratoire étant isolé, les journaux de connexion inhabituels seront simulés puis injectés dans Elastic.
 
 Pour vérifier cette mauvaise configuration, il faudra réaliser deux tests :
 
@@ -144,19 +80,19 @@ La leçon à faire comprendre aux joueurs est simple : **l'absence d'alerte ne s
 
 | Règle d'Arsène | Étape du scénario | Évaluation | Remarque |
 |---|---|---|---|
-| Phishing | Étape 3 – Phishing – Envoi des messages simulés | À préciser | La règle est pertinente, mais il faut préciser les événements surveillés : réception du mail, présence d'un lien suspect, clic de l'utilisateur ou signalement du mail. |
-| Scan réseau | Étape 4 – Scan réseau – Reconnaissance du réseau de laboratoire | À conserver | Le seuil de plus de 20 tentatives vers plusieurs machines en moins d'une minute est concret. Il faudra vérifier qu'il correspond aux événements générés dans le laboratoire. |
-| Ports ouverts | Étape 4 – Scan réseau | À corriger | La règle est trop générale. La présence d'un port ouvert n'est pas nécessairement suspecte. Il faut plutôt détecter des tentatives de connexion inhabituelles vers plusieurs ports ou services sensibles. |
-| Compromission des comptes 365 | Étape 3 – Phishing | À corriger | La règle parle d'une connexion au serveur de sauvegarde. Elle ne correspond donc pas réellement à une détection de compromission Microsoft 365. |
-| Compromission des mails | Étape 3 – Phishing | À conserver | La détection d'un accès inhabituel ou d'une lecture massive de courriels est pertinente après une compromission de compte. Il faut préciser les événements et les seuils surveillés. |
-| Accès aux sauvegardes | Pas d'étape clairement identifiée | À vérifier | La règle est identique à celle de la compromission des comptes 365. Elle peut être conservée si le scénario prévoit réellement une tentative d'accès aux sauvegardes, mais ce point n'est pas décrit explicitement dans le scénario fourni. |
+| Phishing | Étape 3 – Phishing | À préciser | La règle est pertinente, mais il faut préciser les événements surveillés : réception du mail, présence d'un lien suspect, clic de l'utilisateur ou signalement du mail. |
+| Scan réseau | Étapes 2a et 2b – Scans externe et interne | À conserver | Le seuil de plus de 20 tentatives vers plusieurs machines en moins d'une minute est concret. Il faudra vérifier qu'il correspond aux événements générés dans le laboratoire. |
+| Ports ouverts | Étape 2b – Scan interne | À corriger | La règle est trop générale. La présence d'un port ouvert n'est pas nécessairement suspecte. Il faut plutôt détecter des tentatives de connexion inhabituelles vers plusieurs ports ou services sensibles. |
+| Compromission des comptes webmail | Étape 4 – Accès initial | À corriger | La règle parle d'une connexion au serveur de sauvegarde. Elle ne correspond donc pas réellement à une détection de compromission du webmail. |
+| Compromission des mails | Étape 9 – Collecte | À conserver | La détection d'un accès inhabituel ou d'une lecture massive de courriels est pertinente après une compromission de compte. Il faut préciser les événements et les seuils surveillés. |
+| Accès aux sauvegardes | Étape 10 – Atteinte aux sauvegardes | À vérifier | La règle est identique à celle de la compromission des comptes webmail. Elle peut être conservée si le scénario prévoit réellement une tentative d'accès aux sauvegardes, mais ce point n'est pas décrit explicitement dans le scénario fourni. |
 
 ## Ce qu'il faut ajouter
 
 | Détection à ajouter | Étape du scénario | Événements à surveiller |
 |---|---|---|
-| Élévation de privilèges | Étape 5 – Élévation de privilèges simulée | Tentatives d'utilisation de sudo, modification des droits et obtention de privilèges administrateur. |
-| Modifications ou suppressions massives de fichiers | Étape 6 – Destruction de données simulée | Modifications et suppressions inhabituelles de fichiers, notamment dans les répertoires surveillés. |
+| Élévation de privilèges | Étape 5 – Mauvaise config et élévation | Tentatives d'utilisation de sudo, modification des droits et obtention de privilèges administrateur. |
+| Modifications ou suppressions massives de fichiers | Étape 11 – Impact | Modifications et suppressions inhabituelles de fichiers, notamment dans les répertoires surveillés. |
 | Saturation du tableau de bord SIEM | Impact final | Accumulation importante d'événements et d'alertes, ralentissement de l'affichage et difficulté de traitement. |
 | Déni de service (DoS) | Impact final / étape de scan réseau selon le déroulement du scénario | Augmentation anormale du trafic et indisponibilité éventuelle d'un service. |
 | Activité de type ransomware / chiffrement | Impact final annoncé dans le compte à rebours | Modifications massives de fichiers et événements de chiffrement simulés. |
