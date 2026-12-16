@@ -11,18 +11,14 @@ Pour mener cette opération, les Naoristes s'appuient notamment sur une complici
 
 Les joueurs doivent enquêter sur l'attaque, identifier les activités suspectes et protéger les ressources de la banque.
 
-Le scénario propose deux expériences :
-- **Mode normal :** les joueurs collaborent pour défendre Nao Bank.
-- **Mode traître :** la taupe est secrètement intégrée à l'équipe et tente de manipuler l'enquête.
+Le scénario se joue en **une seule partie** : dans chaque équipe SOC, 3 défenseurs (défis **N**, « normal ») et 1 traître désigné en secret (défis **T**, « traître ») jouent en même temps. Deux formats existent : la **Formation de 4 h** (horloge 3:00:00) et la **JPO de 10 min** (horloge 10 → 5 → 0, sans traître). Le détail des défis est dans `narratif/defis.md`.
 
 ---
 
 ## 2. Phase 1 — Accès initial et détection
 
-**Début :** lancement de la partie.
-**Compte à rebours :** 10:00.
-**Fin :** 05:00.
-**Durée prévue :** 5 minutes.
+**Formation :** actes 1 et 2 (0:20–1:40 de partie), horloge 3:00:00 → 2:00 (saut possible à l'accès initial).
+**JPO :** « Accès », horloge 10:00 → 5:00.
 
 ### Situation
 
@@ -32,11 +28,11 @@ Les équipes SOC doivent analyser ces informations pour comprendre l'origine de 
 
 ### Défis associés
 
-**Mode normal — Défi 1 : Détecter les premiers signes de l'attaque.**
+**Défenseurs (N) — Défi 1 : Détecter les premiers signes de l'attaque.**
 
 Les joueurs analysent les journaux informatiques, identifient les activités suspectes et comprennent les objectifs des Naoristes.
 
-**Mode traître — Défi 1 : Orienter l'enquête sur une mauvaise piste.**
+**Traîtres (T) — Défi 1 : Orienter l'enquête sur une mauvaise piste.**
 
 La taupe tente de convaincre les autres joueurs que l'origine de l'attaque se trouve chez un prestataire externe.
 
@@ -44,7 +40,7 @@ La taupe tente de convaincre les autres joueurs que l'origine de l'attaque se tr
 
 Les Naoristes affichent leur premier message pour annoncer leur présence dans l'environnement informatique de la banque.
 
-**Mode traître uniquement :** la taupe minimise les premières alertes et cherche à détourner l'attention des joueurs.
+**Traîtres uniquement (Formation) :** la taupe minimise les premières alertes et cherche à détourner l'attention des joueurs.
 
 ### Point de bascule
 
@@ -57,9 +53,8 @@ Les Naoristes affichent leur premier message pour annoncer leur présence dans l
 
 ## 3. Phase 2 — Compromission et escalade de l'attaque
 
-**Début :** 05:00.
-**Fin :** 00:00.
-**Durée prévue :** 5 minutes.
+**Formation :** acte 3 (1:50–2:50 de partie), horloge 2:00 → 1:00 (saut possible à la latéralisation).
+**JPO :** « Pression », horloge 5:00 → 1:00.
 
 ### Situation
 
@@ -71,15 +66,15 @@ En parallèle, les Naoristes cherchent à atteindre les ressources sensibles de 
 
 ### Défis associés
 
-**Mode normal — Défi 2 : Identifier la compromission du système.**
+**Défenseurs (N) — Défi 2 : Identifier la compromission du système.**
 
 Les joueurs examinent les journaux du SIEM, identifient le compte compromis et proposent une mesure de confinement adaptée.
 
-**Mode normal — Défi 3 : Protéger les sauvegardes.**
+**Défenseurs (N) — Défi 3 : Protéger les sauvegardes.**
 
 Une alerte critique signale une menace contre le serveur de sauvegarde. Les joueurs doivent protéger les sauvegardes et empêcher la propagation de l'attaque.
 
-**Mode traître — Défi 2 : Découvrir les incohérences.**
+**Traîtres (T) — Défi 2 : Découvrir les incohérences.**
 
 La taupe tente de minimiser certaines alertes et de détourner l'attention. Les joueurs doivent comparer les journaux, les rapports SOC et les déclarations des différents membres de l'équipe.
 
@@ -87,7 +82,7 @@ La taupe tente de minimiser certaines alertes et de détourner l'attention. Les 
 
 Les Naoristes envoient un deuxième message pour accentuer la pression sur les équipes.
 
-**Mode traître uniquement :** la taupe fournit des explications trompeuses, notamment en accusant un prestataire externe ou en présentant certaines alertes comme de simples erreurs de configuration.
+**Traîtres uniquement (Formation) :** la taupe fournit des explications trompeuses, notamment en accusant un prestataire externe ou en présentant certaines alertes comme de simples erreurs de configuration.
 
 Le chatbot peut refuser certaines demandes et laisser apparaître progressivement un indice lié à la taupe. Son comportement exact doit être synchronisé avec le mapping Infra et les contenus préparés par Kilian.
 
@@ -102,9 +97,8 @@ Le chatbot peut refuser certaines demandes et laisser apparaître progressivemen
 
 ## 4. Phase 3 — Révélation et impact final
 
-**Début :** 00:00.
-**Fin :** fin de partie.
-**Durée proposée :** 3 minutes de dénouement, à confirmer avec l'équipe.
+**Formation :** acte 4 (2:50–3:25), puis démasquage (3:25–3:35) et débrief.
+**JPO :** « Reprise » (Payer ou Restaurer), horloge 1:00 → 0 ou arrêt, puis débrief.
 
 ### Situation
 
@@ -114,11 +108,11 @@ Cette phase permet également de conclure l'enquête sur la menace interne.
 
 ### Défis associés
 
-**Mode normal :**
+**Défenseurs (N) :**
 
 Les joueurs évaluent les conséquences de l'attaque, vérifient l'état des sauvegardes et confirment si les ressources essentielles de la banque ont été protégées.
 
-**Mode traître — Défi 3 : Démasquer la taupe.**
+**Traîtres (T) — Défi 3 : Démasquer la taupe.**
 
 Les joueurs recoupent les connexions inhabituelles, les alertes non remontées et la communication fictive avec les Naoristes afin d'identifier le stagiaire analyste comme informateur interne.
 
@@ -126,7 +120,7 @@ Les joueurs recoupent les connexions inhabituelles, les alertes non remontées e
 
 Les Naoristes diffusent leur dernier message et annoncent le résultat de leur opération.
 
-**Mode traître uniquement :** la taupe tente de défendre sa position et de faire croire que les preuves ont été mal interprétées.
+**Traîtres uniquement (Formation) :** la taupe tente de défendre sa position et de faire croire que les preuves ont été mal interprétées.
 
 ### Point de bascule
 
@@ -149,40 +143,34 @@ Les Naoristes diffusent leur dernier message et annoncent le résultat de leur o
 - Des services bancaires deviennent indisponibles.
 - Les équipes doivent préparer les mesures de restauration.
 
-En mode traître, la découverte de la taupe constitue également un critère de réussite de l'enquête.
+En Formation, la découverte des traîtres constitue également un critère de réussite de l'enquête.
 
 ---
 
-## 5. Gestion du compte à rebours
+## 5. Minutage et points de bascule
 
-Le compte à rebours représente la progression de l'attaque et permet de synchroniser les événements narratifs avec les actions des joueurs.
+### Formation 4 h (horloge 3:00:00)
 
-| Phase | Début | Fin | Durée |
-|---|---:|---:|---|
-| Phase 1 — Accès initial et détection | 10:00 | 05:00 | 5 minutes |
-| Phase 2 — Compromission et escalade | 05:00 | 00:00 | 5 minutes |
-| Phase 3 — Révélation et impact final | 00:00 | Fin de partie | 3 minutes proposées |
+| Phase | Heure de partie | Actes | Horloge | Point de bascule | Déclenché par |
+|---|---|---|---|---|---|
+| Brief | 0:00–0:20 | — | 3:00:00 figée | Fin du brief, enveloppes distribuées | Game master |
+| Phase 1 — Accès initial et détection | 0:20–1:40 | 1 et 2 | 3:00 → 2:00 | **Saut à 2:00** si l'accès initial tient 5 min sans détection (D3) | White team |
+| Pause | 1:40–1:50 | — | figée | Reprise | Game master |
+| Phase 2 — Compromission et escalade | 1:50–2:50 | 3 | 2:00 → 1:00 | **Saut à 1:00** si la latéralisation réussit (D5) | White team |
+| Phase 3 — Révélation et impact final | 2:50–3:25 | 4 | 1:00 → 0 | Impact à 0 (automatique) ou incident contenu (D7) ; RTO de 10 min (D8) | Horloge / white team |
+| Démasquage et débrief | 3:25–4:00 | — | arrêtée | Accusation des traîtres (D9) | Game master |
 
-### Déclenchement des transitions
+Ajustements : **+5 min** par détection validée (sans dépasser le palier précédent), **−5 min** par erreur d'engagement du Red (`narratif/arbre-de-decision.md`).
 
-| Transition | Déclencheur | Type | Émetteur |
-|---|---|---|---|
-| Lancement → Phase 1 | Le maître du jeu lance la partie | Manuel | Console du maître du jeu |
-| Phase 1 → Phase 2 | Chrono à 05:00 ou réussite du défi Red n°2 | Automatique | Orchestrateur |
-| Phase 2 → Phase 3 | Chrono à 00:00 | Automatique | Orchestrateur |
-| Phase 3 → Fin | Fin du dénouement et décision du maître du jeu | Manuel | Maître du jeu |
+### JPO 10 min (horloge 10 → 5 → 0)
 
-L'orchestrateur est proposé comme mécanisme central de déclenchement des transitions. Les services de la salle doivent respecter la phase active et ne pas afficher les événements des phases suivantes avant leur déclenchement.
-
-### Ajustement du temps
-
-Les décisions des joueurs peuvent influencer le temps restant :
-
-- Une bonne décision peut accorder du temps supplémentaire.
-- Une mauvaise décision peut réduire le temps disponible.
-- Les ajustements doivent être déclenchés et enregistrés par le système de jeu.
-
-Le nombre exact de secondes gagnées ou perdues reste à définir avec les pôles SOC, Hack et Infrastructure.
+| Phase | Temps | Horloge | Point de bascule | Déclenché par |
+|---|---|---|---|---|
+| Accueil | 0:00–1:00 | 10:00 figée | Le visiteur est installé | Régie |
+| Phase 1 — Accès | 1:00–4:00 | 10 → 5 | Le visiteur a repéré le faux mail | Régie |
+| Phase 2 — Pression | 4:00–7:00 | 5 → 1 | Téléphone, FAX, chatbot | Régie |
+| Phase 3 — Reprise | 7:00–8:00 | 1 → 0 ou arrêt | Bouton **Payer** ou **Restaurer** | Visiteur |
+| Débrief | 8:00–10:00 | — | 3 leçons | Animateur |
 
 ---
 
@@ -191,7 +179,7 @@ Le nombre exact de secondes gagnées ou perdues reste à définir avec les pôle
 | Élément narratif | Pôle concerné | Besoin |
 |---|---|---|
 | Détection des activités suspectes | SOC | Alertes, journaux et événements SIEM |
-| Défis du mode normal et du mode traître | Hack | Conditions de réussite et conséquences des actions Red |
+| Défis N (défenseurs) et T (traîtres) | Hack | Conditions de réussite et conséquences des actions Red |
 | Compte à rebours et transitions | Infrastructure | Déclenchement des phases et ajustement du temps |
 | Affichage des événements | Infrastructure | Scènes sur les écrans et signaux visuels |
 | Messages des Naoristes | Narratif / Fake Data | Messages aux différents paliers |
@@ -204,8 +192,8 @@ Le nombre exact de secondes gagnées ou perdues reste à définir avec les pôle
 
 Le scénario doit proposer une expérience immersive dans laquelle les joueurs doivent détecter une cyberattaque, comprendre son évolution, protéger les ressources de Nao Bank et prendre des décisions sous pression.
 
-Le mode normal met l'accent sur la coopération et la défense de l'infrastructure.
+Les défis N mettent l'accent sur la coopération et la défense de l'infrastructure.
 
-Le mode traître ajoute une dimension d'enquête interne dans laquelle les joueurs doivent identifier les manipulations de la taupe et réunir suffisamment de preuves pour la démasquer.
+Les défis T ajoutent, dans la même partie, une dimension d'enquête interne dans laquelle les joueurs doivent identifier les manipulations de la taupe et réunir suffisamment de preuves pour la démasquer.
 
 Chaque phase doit être synchronisée avec les défis, les événements techniques et les signaux déclenchés dans la salle.
