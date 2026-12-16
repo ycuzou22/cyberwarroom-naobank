@@ -1,6 +1,6 @@
 # Étude Comparative SIEM & Règles de Détection SOC — Nao Bank
 
-> **Formation uniquement** (60 min de jeu, horloge 60 → 40 → 20 → 0). En JPO, pas de SIEM en direct.
+> **Formation uniquement** (4 h maximum, horloge 3:00:00 avec sauts à 2:00 et 1:00). En JPO (10 min), pas de SIEM en direct.
 
 ## 1. Étude comparative des solutions SIEM
 
@@ -11,21 +11,30 @@
 | **Empreinte matérielle** | **Légère** : fonctionne avec 4 vCPU, 8 Go RAM et 50 Go de disque. | **Lourde** : forte consommation de RAM sur la JVM (16 Go+ recommandés). | **Lourde** : gourmand en mémoire et ressources disque. |
 | **Documentation & Communauté** | Très claire, orientée SOC opérationnel et cas d'usage PME/ETI. | Très vaste mais orientée observabilité / recherche générique. | Bonne documentation technique mais moins orientée SOC débutant. |
 
-**Décision retenue :** **Wazuh** est retenu pour sa rapidité de mise en œuvre, sa faible consommation matérielle sur l'infrastructure du lab et ses règles de détection prêtes à l'emploi.
+**Proposition du SOC (02/12/2026) :** Wazuh, pour sa rapidité de mise en œuvre et ses règles prêtes à l'emploi.
+
+**Décision du lead (08/12/2026), en vigueur : Elastic.** Une pile Elastic (Elasticsearch, Kibana, Elastic Agent) est **déjà installée** sur le serveur du campus. Le serveur n'a qu'environ 27 Go de RAM utilisables et ne peut pas faire tourner deux SIEM. Elastic Security fournit des règles de détection préconstruites (mappées MITRE ATT&CK) qu'on active et qu'on adapte, ce qui compense en grande partie l'avantage « règles natives » de Wazuh. VM : `SIEM-ELASTIC` (VLAN 40, 4 vCPU, 8 Go, 60 Go). Les règles ci-dessous s'écrivent en règles Elastic Security (KQL ou EQL).
 
 ---
 
-## 2. Règles de détection SOC alignées sur le référentiel Blackout
+## 2. Règles de détection SOC alignées sur les 12 étapes (cahier des charges v2)
 
-| Étape Blackout & MITRE | Fenêtre (Formation) | Règle de détection | Description & condition de déclenchement | Criticité |
+Fenêtres données sur l'horloge réelle de la Formation 4 h (acte 1 : 0:20–0:50, acte 2 : 0:50–1:40, acte 3 : 1:50–2:50, acte 4 : 2:50–3:25).
+
+| Étape & MITRE | Fenêtre | Règle de détection (Elastic Security) | Condition de déclenchement | Criticité |
 | :--- | :--- | :--- | :--- | :--- |
-| **2 & 4 — Reconnaissance / Accès (T1595 / T1566)** | Phase 1 (0 → 12 min) | Tentatives de connexion inhabituelles & Phishing | Détection de tentatives de connexion inhabituelles vers des ports internes sensibles (hors flux légitimes connus) ou réception d'un courriel avec lien externe suspect / pièce jointe exécutable. | **Moyen** |
-| **5 — Accès initial / Taupe (T1078)** | Phase 1 (UEBA, défi T1) | Connexion anormale UEBA (compte interne) | Alerte comportementale UEBA / corrélation horaire : connexion d'un collaborateur depuis une IP atypique, hors horaires habituels (20h–7h) ou accès hors périmètre. | **Critique** |
-| **6 — Exécution (T1059)** | Phase 2 (12 → 30 min) | Processus suspect détecté par l'EDR | Lancement d'un interpréteur de commandes (PowerShell encodé, cmd, script) ou d'un binaire non signé depuis un répertoire temporaire utilisateur. | **Critique** |
-| **7 — Persistence (T1098.003)** | Phase 2 (12 → 30 min) | Consentement OAuth suspect | Consentement accordé à une application tierce non référencée par un compte utilisateur, hors processus IT validé. | **Critique** |
-| **7 — Persistence (T1114.003)** | Phase 2 (12 → 30 min) | Règle de transfert automatique de boîte mail | Création d'une règle de redirection ou de transfert automatique des messages d'une boîte mail interne vers une adresse externe. | **Critique** |
-| **8 — Évasion des défenses (T1562.002)** | Phase 2 (12 → 30 min) | Modification ou arrêt de la journalisation | Désactivation de l'agent Wazuh/EDR, arrêt du service d'audit Windows/Syslog ou purge des journaux d'événements sécurité. | **Critique** |
-| **9 — Découverte (T1087.002)** | Phase 3 (30 → 45 min) | Énumération massive de l'annuaire (AD / Entra ID) | Requêtes LDAP ou API Graph répétées visant à lister l'ensemble des utilisateurs, groupes privilégiés ou administrateurs du domaine. | **Moyen** |
-| **10 — Mouvement latéral / Collecte (T1534)** | Phase 2 (12 → 30 min) | Envoi d'e-mails internes en masse | Diffusion soudaine d'un volume anormal de courriels internes depuis un même compte utilisateur (campagne de phishing interne ou propagation). | **Moyen** |
-| **11 — Exfiltration (T1567)** | Phase 3 (30 → 45 min) | Alerte DLP / Exfiltration de données sensibles | Transfert sortant inhabituel de fichiers volumineux ou marqués confidentiels vers un service cloud externe ou une IP inconnue. | **Critique** |
-| **12 — Impact (T1486 / T1490)** | Climax (45 → 60 min, RTO 10 min) | Corrélation d'Impact & Altération des sauvegardes | Modification, chiffrement massif de fichiers sur les partages critiques corrélé à une tentative d'accès ou de suppression des sauvegardes hors plage de maintenance. | **Critique** |
+| **1 — OSINT (T1591, T1589)** | Acte 1 | Pas de règle SIEM | Hors SI ; seulement la consultation inhabituelle du site public (DMZ), en information. | Info |
+| **2a — Scan externe (T1595)** | Acte 1 | Scan de ports depuis l'extérieur | Plus de 20 ports ou adresses distincts contactés par la même source en moins d'une minute (logs pfSense). | Moyen |
+| **3 — Phishing (T1566)** | Acte 1 | Mail avec lien externe suspect | Mail reçu contenant un lien vers un domaine absent de la liste blanche, suivi d'un clic (logs du serveur mail, Elastic Agent). | Moyen |
+| **4 — Accès initial et exécution (T1078, T1204, T1059)** | Acte 2 | Connexion anormale + processus suspect | Connexion d'un compte hors horaires (20h–7h) ou depuis une adresse inhabituelle (corrélation, à la place d'un UEBA) ; lancement de PowerShell encodé ou d'un script depuis un dossier temporaire. | Critique |
+| **2b — Scan interne (T1046, T1087)** | Acte 2 | Balayage interne et énumération | Connexions d'un poste vers plus de 10 machines internes en moins d'une minute ; requêtes répétées vers l'annuaire. | Moyen |
+| **5 — Mauvaise config et élévation (T1068)** | Acte 2 | Élévation de privilèges | Ajout d'un compte à un groupe administrateur, usage de sudo par un compte non habilité. | Critique |
+| **6 — Persistance (T1137, T1114.003)** | Acte 3 | Règle de transfert de boîte mail | Création d'une règle de transfert automatique vers une adresse externe dans le webmail. | Critique |
+| **7 — Évasion (T1562.001, T1562.002)** | Acte 3 | Arrêt de la journalisation | Elastic Agent arrêté ou silencieux (Fleet), service d'audit arrêté, journaux purgés. | Critique |
+| **8 — Latéralisation (T1534, T1021)** | Acte 3 | Mail interne en masse / accès distant inhabituel | Volume anormal de mails internes depuis un même compte ; connexion SMB ou RDP inhabituelle vers le serveur de fichiers. | Moyen |
+| **9 — Collecte et exfiltration (T1114, T1567)** | Acte 3 | Volume sortant anormal | Accès massif aux boîtes ou au partage, puis transfert sortant de plus de 50 Mo vers l'Internet simulé. | Critique |
+| **10 — Sauvegardes (T1490)** | Acte 4 | Atteinte aux sauvegardes | Accès ou suppression de fichiers sur le serveur de sauvegarde hors plage de maintenance. | Critique |
+| **11 — Impact (T1486, T1485, T1498, T1531)** | Acte 4 | Corrélation d'impact | Modifications massives de fichiers (FIM) + comptes désactivés ; DDoS et wiper simulés par logs injectés. | Critique |
+| **12 — Reprise (RTO 10 min)** | Acte 4 | Vérification du retour à la normale | Fin des alertes et services joignables après restauration. | — |
+
+> Note : pour l'évasion « couper la journalisation », la référence MITRE est T1562.001 (désactiver un outil de sécurité) et T1562.002 (journaux d'événements Windows). T1562.008 concerne les journaux cloud, absents de ce labo isolé.
